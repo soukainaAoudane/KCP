@@ -1,0 +1,28 @@
+# OPTIONAL alternative to a locally installed PostgreSQL.
+# Primary development setup = local PostgreSQL 18 (see docs/SETUP.md).
+# Host port defaults to 5433 so it never collides with a local PostgreSQL on 5432.
+# NOTE: the postgres:18 image stores data under /var/lib/postgresql (not .../data).
+name: kcp
+
+services:
+  db:
+    image: postgres:18
+    container_name: kcp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kcp
+      POSTGRES_PASSWORD: ${KCP_DB_PASSWORD:-kcp_dev_password}
+      POSTGRES_DB: kcp_dev
+    ports:
+      - '127.0.0.1:${KCP_DB_PORT:-5433}:5432'
+    volumes:
+      - kcp_pgdata:/var/lib/postgresql
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U kcp -d kcp_dev']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  kcp_pgdata:

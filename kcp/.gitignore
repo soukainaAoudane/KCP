@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+
+# Secrets: never commit real environment files
+.env
+.env.*
+!.env.example
+
+# Private file storage (local development)
+storage/
+apps/api/storage/

@@ -1,0 +1,43 @@
+{
+  "name": "kcp",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Knowledge Continuity Platform (KCP) - structured knowledge handover for associations and SMEs",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build:shared": "npm run build -w @kcp/shared",
+    "dev": "npm run build:shared && concurrently -k -n shared,api,web -c gray,blue,green \"npm:dev:shared\" \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:shared": "npm run dev -w @kcp/shared",
+    "dev:api": "npm run dev -w @kcp/api",
+    "dev:web": "npm run dev -w @kcp/web",
+    "build": "npm run build:shared && npm run build -w @kcp/api && npm run build -w @kcp/web",
+    "typecheck": "npm run build:shared && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build:shared && npm run test --workspaces --if-present",
+    "db:check": "npm run db:check -w @kcp/api",
+    "verify": "npm run lint && npm run format:check && npm run typecheck && npm run test && npm run build",
+    "db:migrate": "npm run db:migrate -w @kcp/api",
+    "db:deploy": "npm run db:deploy -w @kcp/api",
+    "db:reference": "npm run db:reference -w @kcp/api",
+    "db:seed": "npm run db:seed -w @kcp/api",
+    "db:reset": "npm run db:reset -w @kcp/api",
+    "setup:db": "npm run db:deploy && npm run db:seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0"
+  }
+}

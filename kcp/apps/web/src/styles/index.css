@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-navy-900 antialiased;
+  }
+
+  /* Visible keyboard focus everywhere (accessibility baseline). */
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent-600;
+  }
+}
+
+@media print {
+  body { background: white; }
+  @page { margin: 1.5cm; }
+  table { page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+}
